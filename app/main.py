@@ -2,6 +2,7 @@
 API FastAPI - Fraud Detection
 """
 from fastapi import FastAPI, HTTPException
+from prometheus_fastapi_instrumentator import Instrumentator
 from app.schemas import TransactionInput, PredictionOutput
 from app.model import predict_fraud
 
@@ -10,6 +11,9 @@ app = FastAPI(
     description="API de détection de fraude par carte bancaire (LightGBM)",
     version="1.0.0",
 )
+
+# Instrumentation Prometheus (expose /metrics automatiquement)
+Instrumentator().instrument(app).expose(app)
 
 
 @app.get("/")
